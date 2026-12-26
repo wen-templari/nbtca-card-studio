@@ -205,7 +205,7 @@ function draw(canvas,seal,im,name,portrait,p,grid,back){
  c.clearRect(0,0,W,H);c.save();c.beginPath();c.roundRect(0,0,W,H,3.18);c.clip()
  c.fillStyle='white';c.fillRect(0,0,W,H)
  if(back)reverse(c);else{
- const d=64*pt
+ const d=56*pt
  c.drawImage(seal,(W-d)/2,H*7/32-d/2,d,d)
  c.fillStyle='black';c.textAlign='center'
  let size=18.5*pt
@@ -213,7 +213,7 @@ function draw(canvas,seal,im,name,portrait,p,grid,back){
  size*=Math.min(1,(W-8.82)/Math.max(1,c.measureText(name).width))
  c.font='500 '+size+'px Helvetica,Arial,CardHan,"Source Han Sans SC","Source Han Sans CN","思源黑体","PingFang SC","Microsoft YaHei",sans-serif'
  const metrics=c.measureText('Hx')
- c.fillText(name,W/2,37.45+metrics.actualBoundingBoxAscent/2)
+ c.fillText(name,W/2,37.45-2*pt+metrics.actualBoundingBoxAscent/2)
  if(im){
  const a=crop(im,portrait,p)
  c.save();c.beginPath();c.rect((W-a.width)/2,Y,a.width,40);c.clip()
@@ -226,7 +226,7 @@ function draw(canvas,seal,im,name,portrait,p,grid,back){
    line(left,0,left,H,true);line(right,0,right,H,true)
    line(left,H-left,right,H-left,true);line(right-qrSide,H-left-qrSide,right-qrSide,H-left,true)
   }else{
-  for(const y of [H*7/32,37.45,Y])line(0,y,W,y,true)
+  for(const y of [H*7/32,37.45-2*pt,Y])line(0,y,W,y,true)
   if(portrait){for(const x of [6.99,W-6.99])line(x,Y,x,H,true);line(6.99,Y+4,W-6.99,Y+4,true)}
   }
  }
